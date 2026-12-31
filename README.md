@@ -34,6 +34,17 @@
 
 ---
 
+## Logo Preview &amp; Saved Ads
+
+<p align="center">
+  <img src="docs/assets/codeit-logo-ads.png" alt="CodeIT Logo Preview and Saved Ads Manager" width="900" />
+</p>
+
+- **Interactive Logo Preview** — Extract 10 cached scene frames, drag PNG or ASS/SSA logos directly on the video canvas with live scale/opacity sliders, and save reusable studio logo presets (with CPU-only ASS previews that remain live even while encoding).
+- **Saved Ads &amp; Crawler Scheduler** — Pair preroll videos with animated `.mov` or image crawlers using balanced or custom per-asset display counts, automatic subtitle lift, and one-click reusable campaign presets.
+
+---
+
 ## Measured Benchmarks (RTX 5070 Ti + Ryzen 9 9950X3D)
 
 | Workload | Before | CodeIT v1.0.0 | Speedup |
