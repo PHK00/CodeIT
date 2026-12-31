@@ -1,0 +1,9 @@
+# Keep large compiled executables in GitHub Releases (not git history)
+*.exe
+*.msi
+*.zip
+*.7z
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
