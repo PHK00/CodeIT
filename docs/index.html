@@ -3,357 +3,491 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CodeIT — GPU-Accelerated Video Encoding &amp; Subtitle Burn-In</title>
-  <meta name="description" content="CodeIT is a fast, self-contained Windows desktop video encoder built for NVIDIA NVENC, multilingual complex-script HandBrake subtitle burn-in, ASS/image logos, animated crawlers, and parallel 1080p/720p/480p/360p exports." />
-  <meta property="og:title" content="CodeIT — GPU Video Encoding at 23× Realtime" />
-  <meta property="og:description" content="Self-contained Windows desktop encoder with bundled FFmpeg, FFprobe &amp; HandBrakeCLI, parallel multi-resolution downscaling, ASS logo live preview, and fail-closed verification." />
+  <title>CodeIT — GPU Video Encoding &amp; Multilingual Subtitle Burn-In</title>
+  <meta name="description" content="CodeIT is a self-contained Windows desktop video encoder for multi-worker NVIDIA NVENC subtitle burn-in, overlay compositing, and parallel 1080p to 360p exports." />
+  <meta property="og:title" content="CodeIT — Encode four resolutions in one GPU pass" />
+  <meta property="og:description" content="Self-contained Windows desktop encoder bundling FFmpeg, FFprobe, and HandBrakeCLI for parallel multi-resolution exports and live logo/ad staging." />
   <meta property="og:url" content="https://phk00.github.io/CodeIT/" />
   <meta property="og:image" content="https://phk00.github.io/CodeIT/assets/codeit-screenshot.png" />
   <meta property="og:type" content="website" />
   <link rel="icon" href="assets/favicon.ico" type="image/x-icon" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="spectrum-bar" aria-hidden="true"></div>
-
   <header class="navbar">
     <div class="container nav-inner">
       <a class="brand" href="#top">
-        <img src="assets/icon.png" alt="CodeIT icon" class="brand-icon" width="34" height="34" />
+        <img src="assets/icon.png" alt="CodeIT" class="brand-icon" width="24" height="24" />
         <span class="brand-name">CodeIT</span>
-        <span class="version-chip" data-version-text>v1.0.0</span>
+        <span class="brand-version" data-version-text>v1.0.0</span>
       </a>
+
       <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#features">Features</a>
+        <a href="#pipeline">Pipeline</a>
         <a href="#showcase">Logo &amp; Ads</a>
         <a href="#benchmarks">Benchmarks</a>
         <a href="#download">Download</a>
-        <a href="#requirements">Specs</a>
-        <a href="https://github.com/PHK00/CodeIT" class="nav-github" data-github-repo target="_blank" rel="noopener">GitHub</a>
-        <a href="#download" class="btn btn-sm btn-primary">Download</a>
       </nav>
+
+      <div class="nav-actions">
+        <a href="https://github.com/PHK00/CodeIT" class="nav-quiet-link" data-github-repo target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/PHK00/CodeIT/releases/latest/download/CodeIT-Setup.exe" class="btn btn-primary btn-sm" data-download-setup>Download</a>
+      </div>
     </div>
   </header>
 
   <main id="top">
+    <!-- Hero: Asymmetric split with broadcast mastering timeline visual + rising product workspace -->
     <section class="hero">
-      <div class="hero-glow" aria-hidden="true"></div>
-      <div class="container hero-inner">
-        <div class="hero-badge">
-          <span class="dot"></span>
-          Windows 10/11 x64 · NVIDIA NVENC · Self-Contained (FFmpeg + HandBrakeCLI Bundled)
-        </div>
-        <h1 class="hero-title">
-          GPU Video Encoding &amp; Subtitle Burn-In at <span class="accent-text">23× Realtime</span>.
-        </h1>
-        <p class="hero-subtitle">
-          CodeIT combines dual-NVENC parallel compositing, universal complex-script HandBrake subtitle rendering,
-          simultaneous <strong>1080p + 720p + 480p + 360p</strong> downscaling, and fail-closed frame verification
-          into one sleek standalone Windows app — zero exposed runtime clutter.
-        </p>
-        <div class="hero-actions">
-          <a href="https://github.com/PHK00/CodeIT/releases/latest/download/CodeIT-Setup.exe" class="btn btn-primary btn-lg" data-download-setup>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            Download Installer <span class="btn-meta">173.5 MB</span>
-          </a>
-          <a href="https://github.com/PHK00/CodeIT/releases/latest/download/CodeIT-Portable.exe" class="btn btn-secondary btn-lg" data-download-portable>
-            Portable .exe <span class="btn-meta">245.4 MB</span>
-          </a>
+      <div class="container">
+        <div class="hero-split">
+          <div class="hero-copy">
+            <h1 class="hero-title">Encode four resolutions in one GPU pass</h1>
+            <p class="hero-subtitle">
+              CodeIT runs multi-worker NVIDIA NVENC subtitle burn-in, overlay compositing, and parallel 1080p to 360p exports inside one self-contained Windows app
+            </p>
+            <div class="hero-actions">
+              <a href="https://github.com/PHK00/CodeIT/releases/latest/download/CodeIT-Setup.exe" class="btn btn-primary btn-lg" data-download-setup>
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Download installer
+                <span class="btn-meta">173.5 MB</span>
+              </a>
+              <a href="https://github.com/PHK00/CodeIT/releases/latest/download/CodeIT-Portable.exe" class="btn btn-secondary btn-lg" data-download-portable>
+                Portable .exe
+                <span class="btn-meta">245.4 MB</span>
+              </a>
+            </div>
+            <p class="hero-footnote">
+              Windows 10/11 x64 · Bundles FFmpeg 8.0.1, FFprobe, and HandBrakeCLI
+            </p>
+          </div>
+
+          <!-- Moment 1: Broadcast mastering parallel pipeline deck -->
+          <div class="deck" aria-label="Parallel 4-resolution NVENC pipeline telemetry">
+            <div class="deck-head">
+              <div class="deck-id">
+                <span class="signal-dot" aria-hidden="true"></span>
+                <span>Starlight.Chronicles.S01E01.mkv</span>
+              </div>
+              <div class="deck-tc">00:08:00:00 · 30p · NVENC ×4</div>
+            </div>
+
+            <div class="deck-ruler" aria-hidden="true">
+              <span>00:00</span>
+              <span>02:00</span>
+              <span>04:00</span>
+              <span>06:00</span>
+              <span>08:00</span>
+            </div>
+
+            <div class="deck-tracks">
+              <div class="track">
+                <div class="track-label">
+                  <span class="res">1080p</span>
+                  <span class="mode">4.0M</span>
+                </div>
+                <div class="track-lane">
+                  <span class="seg seg-bypass" style="--s: 0%; --w: 19%">Bypass</span>
+                  <span class="seg seg-comp" style="--s: 20%; --w: 20%">ASS + .mov</span>
+                  <span class="seg seg-bypass" style="--s: 41%; --w: 18%">Bypass</span>
+                  <span class="seg seg-comp" style="--s: 60%; --w: 20%">ASS + .mov</span>
+                  <span class="seg seg-bypass" style="--s: 81%; --w: 19%">Bypass</span>
+                </div>
+                <div class="track-stat">20.17s</div>
+              </div>
+
+              <div class="track-divider">
+                <span>Verified 1080p parent fans out concurrently</span>
+                <span class="mono-dim">legacy-medium-v1</span>
+              </div>
+
+              <div class="track">
+                <div class="track-label">
+                  <span class="res">720p</span>
+                  <span class="mode">2.5M</span>
+                </div>
+                <div class="track-lane">
+                  <span class="seg seg-derive" style="--s: 0%; --w: 96%"></span>
+                </div>
+                <div class="track-stat">26.26s</div>
+              </div>
+
+              <div class="track">
+                <div class="track-label">
+                  <span class="res">480p</span>
+                  <span class="mode">1.2M</span>
+                </div>
+                <div class="track-lane">
+                  <span class="seg seg-derive" style="--s: 0%; --w: 84%"></span>
+                </div>
+                <div class="track-stat">Synced</div>
+              </div>
+
+              <div class="track">
+                <div class="track-label">
+                  <span class="res">360p</span>
+                  <span class="mode">0.7M</span>
+                </div>
+                <div class="track-lane">
+                  <span class="seg seg-derive" style="--s: 0%; --w: 72%"></span>
+                </div>
+                <div class="track-stat">Synced</div>
+              </div>
+            </div>
+
+            <div class="deck-foot">
+              <div class="deck-metric">
+                <span class="metric-label">All 4 outputs</span>
+                <span class="metric-val accent-num">46.43s</span>
+              </div>
+              <div class="deck-metric">
+                <span class="metric-label">1080p rate</span>
+                <span class="metric-val">23.8×</span>
+              </div>
+              <div class="deck-metric">
+                <span class="metric-label">Frame verify</span>
+                <span class="metric-val">Pass · 48 kHz</span>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div class="hero-metrics">
-          <div class="metric-pill">
-            <strong>23.8×</strong>
-            <span>1080p ASS-Logo Speed</span>
+        <!-- Real Desktop Workspace rising into the first screen -->
+        <div class="product-stage">
+          <div class="stage-bar">
+            <span class="stage-title">Sources &amp; Matching</span>
+            <span class="stage-meta">Single file or batch folder · Live queue · Prepared cache</span>
           </div>
-          <div class="metric-pill">
-            <strong>10.3×</strong>
-            <span>All 4 Resolutions Combined</span>
-          </div>
-          <div class="metric-pill">
-            <strong>5.16×</strong>
-            <span>Faster Overlay Compositor</span>
-          </div>
-          <div class="metric-pill">
-            <strong>~1.6s</strong>
-            <span>Instant Installed Startup</span>
-          </div>
-        </div>
-
-        <div class="screenshot-shell">
-          <div class="screenshot-glow" aria-hidden="true"></div>
-          <figure class="screenshot-frame">
-            <img src="assets/codeit-screenshot.png" alt="CodeIT desktop interface showing single file mode, 1080p/720p/480p/360p resolution checkboxes, audio selector, and queue tabs" loading="eager" />
+          <figure class="window-frame">
+            <img src="assets/codeit-screenshot.png" alt="CodeIT Windows desktop workspace showing single file mode, 1080p/720p/480p/360p resolution selection, audio stream selector, and queue tabs" width="1584" height="993" fetchpriority="high" />
           </figure>
         </div>
       </div>
     </section>
 
-    <section id="features" class="section">
+    <!-- Pipeline Architecture: Asymmetric 2-lead + 4-row technical spec layout -->
+    <section id="pipeline" class="section">
       <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Engineered for Speed &amp; Accuracy</span>
-          <h2>Everything needed for high-volume episode publishing</h2>
-          <p>Built around real-world drama/series pipelines — without compromising subtitle shaping, logo placement, or frame accuracy.</p>
+        <div class="section-header">
+          <div>
+            <h2>Built for daily episode delivery</h2>
+            <p>Every stage is tuned for multi-resolution drama and series output without sacrificing glyph shaping, logo alignment, or frame integrity</p>
+          </div>
+          <span class="section-tc">01 · Pipeline</span>
         </div>
 
-        <div class="feature-grid">
-          <article class="card">
-            <div class="card-icon icon-cyan">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <div class="lead-features">
+          <article class="lead-card">
+            <div class="lead-top">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/></svg>
+              <span class="mono-dim">1.78× faster derive trio</span>
             </div>
-            <h3>Parallel 720p + 480p + 360p Downscaling</h3>
-            <p>Once 1080p finishes, sibling derived resolutions fan out simultaneously across your GPU workers in <code>legacy-medium-v1</code> quality — cutting multi-res export time by up to 2.8×.</p>
+            <h3>Parallel 720p, 480p, and 360p downscaling</h3>
+            <p>Once the verified 1080p master completes, sibling downscales launch simultaneously across your GPU workers in <code>legacy-medium-v1</code> quality instead of waiting in a serial chain.</p>
           </article>
 
-          <article class="card">
-            <div class="card-icon icon-green">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>
+          <article class="lead-card">
+            <div class="lead-top">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+              <span class="mono-dim">Direct 1-pass bypass</span>
             </div>
-            <h3>Multilingual Subtitle Burn-In &amp; ASS Logos</h3>
-            <p>Accurate Unicode &amp; complex-script glyph shaping for every language — from Latin and CJK to Arabic, Thai, Khmer, Burmese, and Indic scripts — via HandBrakeCLI. Overlay-free chunks in ASS-logo episodes bypass compositing completely for 1-pass speed and higher fidelity, while ASS logo previews stay live even while encoding.</p>
+            <h3>Multilingual subtitle burn-in and ASS logos</h3>
+            <p>Uses HandBrakeCLI for accurate Unicode and complex-script glyph shaping across Latin, CJK, Arabic, Thai, Khmer, Burmese, and Indic scripts. Overlay-free chunks in ASS-logo episodes bypass compositing completely.</p>
           </article>
+        </div>
 
-          <article class="card">
-            <div class="card-icon icon-gold">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+        <div class="spec-grid-4">
+          <div class="spec-item">
+            <div class="spec-head">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+              <h3>Even-aligned yuv420p compositing</h3>
             </div>
-            <h3>1-Pixel Exact Logos &amp; Fast .mov Crawlers</h3>
-            <p>Even-aligned native <code>yuv420p</code> alpha compositing eliminates full-frame RGB24 roundtrips, caches static PNGs in memory, and drops frames early on 60 fps alpha <code>.mov</code> crawlers.</p>
-          </article>
+            <p>Places PNG logos with 1-pixel alpha-canvas accuracy without full-frame RGB24 roundtrips, caches static overlays in RAM, and drops frames early on 60 fps alpha <code>.mov</code> crawlers.</p>
+          </div>
 
-          <article class="card">
-            <div class="card-icon icon-purple">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          <div class="spec-item">
+            <div class="spec-head">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+              <h3>Prepared cache and live queueing</h3>
             </div>
-            <h3>Prepared Cache Library &amp; Live Queueing</h3>
             <p>Pre-encode reusable lossless chunks ahead of translation, attach final subtitles in bulk, and queue prepared burn-ins immediately without pausing active exports.</p>
-          </article>
+          </div>
 
-          <article class="card">
-            <div class="card-icon icon-red">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          <div class="spec-item">
+            <div class="spec-head">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+              <h3>Fail-closed checks and CUDA recovery</h3>
             </div>
-            <h3>Fail-Closed Verification &amp; CUDA Recovery</h3>
-            <p>Every output passes decoded frame-grid, packet-timing, and continuous 48 kHz AAC verification. Automatic recovery handles Windows GPU TDR resets (<code>CUDA_ERROR_LAUNCH_FAILED</code>) and falls back to CPU decode + NVENC if a corrupt source packet crashes NVDEC.</p>
-          </article>
+            <p>Every output is checked for decoded frame-grid alignment, packet timing, and continuous 48 kHz AAC audio. Transient <code>CUDA_ERROR_LAUNCH_FAILED</code> faults retry automatically and fall back to CPU decode + NVENC.</p>
+          </div>
 
-          <article class="card">
-            <div class="card-icon icon-blue">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          <div class="spec-item">
+            <div class="spec-head">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+              <h3>Self-contained Windows package</h3>
             </div>
-            <h3>Zero Setup, Zero Clutter</h3>
-            <p>FFmpeg, FFprobe, and HandBrakeCLI are bundled directly inside CodeIT. Choose the instant-launch Windows installer or the single-file portable executable — user settings and caches stay neatly in <code>%LOCALAPPDATA%\CodeIT</code>.</p>
-          </article>
+            <p>FFmpeg 8.0.1, FFprobe, and HandBrakeCLI ship inside the executable. Choose the instant-launch installer (~1.6s startup) or portable single file with user data in <code>%LOCALAPPDATA%\CodeIT</code>.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="showcase" class="section section-alt">
+    <!-- Showcase: Logo Preview & Saved Ads -->
+    <section id="showcase" class="section section-raised">
       <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Visual Overlay &amp; Campaign Editor</span>
-          <h2>Interactive Logo Preview &amp; Saved Ads</h2>
-          <p>Drag image or ASS/SSA logos directly onto extracted scene frames, dial in scale and opacity, and manage reusable preroll and animated crawler campaigns — side by side in one view.</p>
+        <div class="section-header">
+          <div>
+            <h2>Logo preview and Saved Ads</h2>
+            <p>Position image or ASS/SSA watermarks directly on extracted scene frames and configure preroll and crawler campaigns in the same workspace</p>
+          </div>
+          <span class="section-tc">02 · 00:01.500 · 10 cached frames</span>
         </div>
 
-        <div class="screenshot-shell showcase-shell">
-          <div class="screenshot-glow" aria-hidden="true"></div>
-          <figure class="screenshot-frame">
-            <img src="assets/codeit-logo-ads.png" alt="CodeIT Logo Preview and Saved Ads interface showing a live extracted scene frame with interactive watermark logo positioning on the left and Saved Ads preroll and crawler asset scheduling on the right" loading="lazy" />
+        <div class="product-stage showcase-stage">
+          <figure class="window-frame">
+            <img src="assets/codeit-logo-ads.png" alt="CodeIT Logo Preview and Saved Ads screen showing an extracted night landscape scene with a placed watermark logo on the left and Saved Ads preroll and crawler scheduling on the right" width="1584" height="993" />
           </figure>
         </div>
 
-        <div class="showcase-highlights">
-          <article class="showcase-note">
-            <span class="note-badge badge-cyan">Logo Preview</span>
-            <h3>Drag-and-Drop Image &amp; ASS/SSA Positioning</h3>
-            <p>Extract 10 cached scene frames without re-decoding, place logos with 1-pixel precision, adjust width fraction or ASS scale and opacity live, and save reusable studio logo presets. CPU-only ASS previews stay responsive even while videos are actively encoding.</p>
-          </article>
-
-          <article class="showcase-note">
-            <span class="note-badge badge-green">Saved Ads</span>
-            <h3>Preroll Clips &amp; Automated Crawler Scheduling</h3>
-            <p>Attach a preroll intro alongside <code>.mov</code> or image crawler assets, choose balanced distribution or custom per-asset display counts, enforce safe episode start offsets (≥ 5:00 with automatic subtitle lift), and switch campaigns in one click.</p>
-          </article>
+        <div class="showcase-notes">
+          <div class="note-col">
+            <div class="note-meta">Left pane · Logo preview</div>
+            <h3>Interactive image and ASS/SSA placement</h3>
+            <p>Extract 10 scene frames once and switch freely without re-decoding. Drag logos directly onto the video frame, fine-tune width fraction or ASS scale and opacity live, and inspect CPU-only ASS previews even while another job is encoding.</p>
+          </div>
+          <div class="note-col">
+            <div class="note-meta">Right pane · Saved Ads</div>
+            <h3>Prerolls and automated crawler schedules</h3>
+            <p>Combine a preroll clip with <code>.mov</code> or image crawler assets, distribute display counts evenly or set custom per-asset counts, enforce episode start offsets at 5:00 with automatic subtitle lift, and save reusable campaigns.</p>
+          </div>
         </div>
       </div>
     </section>
 
+    <!-- Moment 2: Measured Benchmarks (2/3 dominant chart + 1/3 compact telemetry list) -->
     <section id="benchmarks" class="section">
       <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Measured Hardware Performance</span>
-          <h2>Real Benchmarks on RTX 5070 Ti + Ryzen 9 9950X3D</h2>
-          <p>All tests run end-to-end with real HandBrakeCLI subtitle burns, <code>legacy-medium-v1</code> downscales, continuous AAC audio, and full frame-grid verification.</p>
+        <div class="section-header">
+          <div>
+            <h2>Measured hardware throughput</h2>
+            <p>End-to-end timings on RTX 5070 Ti + Ryzen 9 9950X3D with real HandBrakeCLI burns, <code>legacy-medium-v1</code> downscales, continuous AAC audio, and frame verification</p>
+          </div>
+          <span class="section-tc">03 · Benchmarks</span>
         </div>
 
-        <div class="bench-tabs" role="tablist" aria-label="Benchmark views">
-          <button class="bench-tab active" role="tab" aria-selected="true" data-bench="compare">Before vs. After (120s)</button>
-          <button class="bench-tab" role="tab" aria-selected="false" data-bench="daily">Daily 4-Res ASS Workflow (8m)</button>
-          <button class="bench-tab" role="tab" aria-selected="false" data-bench="scaling">32-Min Multi-Wave Scaling</button>
-        </div>
+        <div class="bench-layout">
+          <div class="bench-main">
+            <div class="seg-tabs" role="tablist" aria-label="Benchmark views">
+              <button class="seg-tab active" role="tab" aria-selected="true" data-bench="compare">Before vs. after (120s)</button>
+              <button class="seg-tab" role="tab" aria-selected="false" data-bench="daily">Daily 4-res ASS (8m)</button>
+              <button class="seg-tab" role="tab" aria-selected="false" data-bench="scaling">32-min worker scaling</button>
+            </div>
 
-        <div class="bench-panel active" id="bench-compare" role="tabpanel">
-          <div class="bench-rows">
-            <div class="bench-item">
-              <div class="bench-header">
-                <span>Compositing (60s 1080p chunk · padded logo + 4 crawlers)</span>
-                <span class="bench-gain">5.16× faster</span>
-              </div>
-              <div class="bar-group">
-                <div class="bar-row"><span class="bar-label">Before</span><div class="bar-track"><div class="bar-fill bar-old" style="--w: 100%"></div></div><span class="bar-val">14.13s</span></div>
-                <div class="bar-row"><span class="bar-label">CodeIT</span><div class="bar-track"><div class="bar-fill bar-new" style="--w: 19.4%"></div></div><span class="bar-val">2.74s</span></div>
+            <div class="bench-panel active" id="bench-compare" role="tabpanel">
+              <div class="chart-list">
+                <div class="chart-row">
+                  <div class="chart-head">
+                    <span>Compositing (60s 1080p · padded logo + 4 crawlers)</span>
+                    <span class="chart-delta">5.16× faster</span>
+                  </div>
+                  <div class="chart-bars">
+                    <div class="bar-line"><span class="bar-lbl">Before</span><div class="bar-track"><div class="bar-fill fill-base" style="--w: 100%"></div></div><span class="bar-num">14.13s</span></div>
+                    <div class="bar-line"><span class="bar-lbl">CodeIT</span><div class="bar-track"><div class="bar-fill fill-accent" style="--w: 19.4%"></div></div><span class="bar-num is-accent">2.74s</span></div>
+                  </div>
+                </div>
+
+                <div class="chart-row">
+                  <div class="chart-head">
+                    <span>720p validation and AAC audio overhead (120s)</span>
+                    <span class="chart-delta">6.91× faster</span>
+                  </div>
+                  <div class="chart-bars">
+                    <div class="bar-line"><span class="bar-lbl">Before</span><div class="bar-track"><div class="bar-fill fill-base" style="--w: 100%"></div></div><span class="bar-num">14.59s</span></div>
+                    <div class="bar-line"><span class="bar-lbl">CodeIT</span><div class="bar-track"><div class="bar-fill fill-accent" style="--w: 14.5%"></div></div><span class="bar-num is-accent">2.11s</span></div>
+                  </div>
+                </div>
+
+                <div class="chart-row">
+                  <div class="chart-head">
+                    <span>720p + 480p + 360p downscale trio (legacy-medium-v1)</span>
+                    <span class="chart-delta">1.78× faster</span>
+                  </div>
+                  <div class="chart-bars">
+                    <div class="bar-line"><span class="bar-lbl">Serial</span><div class="bar-track"><div class="bar-fill fill-base" style="--w: 100%"></div></div><span class="bar-num">13.29s</span></div>
+                    <div class="bar-line"><span class="bar-lbl">Parallel</span><div class="bar-track"><div class="bar-fill fill-accent" style="--w: 56.4%"></div></div><span class="bar-num is-accent">7.49s</span></div>
+                  </div>
+                </div>
+
+                <div class="chart-row">
+                  <div class="chart-head">
+                    <span>Combined 1080p burn-in + 720p derive total</span>
+                    <span class="chart-delta">2.44× faster</span>
+                  </div>
+                  <div class="chart-bars">
+                    <div class="bar-line"><span class="bar-lbl">Before</span><div class="bar-track"><div class="bar-fill fill-base" style="--w: 100%"></div></div><span class="bar-num">41.49s</span></div>
+                    <div class="bar-line"><span class="bar-lbl">CodeIT</span><div class="bar-track"><div class="bar-fill fill-accent" style="--w: 40.9%"></div></div><span class="bar-num is-accent">16.97s</span></div>
+                  </div>
+                </div>
               </div>
             </div>
 
-            <div class="bench-item">
-              <div class="bench-header">
-                <span>720p Validation &amp; Audio Overhead</span>
-                <span class="bench-gain">6.91× faster</span>
-              </div>
-              <div class="bar-group">
-                <div class="bar-row"><span class="bar-label">Before</span><div class="bar-track"><div class="bar-fill bar-old" style="--w: 100%"></div></div><span class="bar-val">14.59s</span></div>
-                <div class="bar-row"><span class="bar-label">CodeIT</span><div class="bar-track"><div class="bar-fill bar-new" style="--w: 14.5%"></div></div><span class="bar-val">2.11s</span></div>
+            <div class="bench-panel" id="bench-daily" role="tabpanel">
+              <div class="chart-list">
+                <div class="chart-row">
+                  <div class="chart-head">
+                    <span>1080p burn-in (ASS logo + .mov crawlers · 3 of 5 chunks bypassed)</span>
+                    <span class="chart-delta">23.8× realtime</span>
+                  </div>
+                  <div class="chart-bars">
+                    <div class="bar-line"><span class="bar-lbl">1080p</span><div class="bar-track"><div class="bar-fill fill-accent" style="--w: 43.4%"></div></div><span class="bar-num is-accent">20.17s</span></div>
+                  </div>
+                </div>
+
+                <div class="chart-row">
+                  <div class="chart-head">
+                    <span>720p + 480p + 360p parallel downscales (legacy-medium-v1)</span>
+                    <span class="chart-delta">Concurrent trio</span>
+                  </div>
+                  <div class="chart-bars">
+                    <div class="bar-line"><span class="bar-lbl">3 derived</span><div class="bar-track"><div class="bar-fill fill-base" style="--w: 56.6%"></div></div><span class="bar-num">26.26s</span></div>
+                  </div>
+                </div>
+
+                <div class="chart-row">
+                  <div class="chart-head">
+                    <span>All 4 verified outputs combined (8-min episode · ~4m 15s projected for 45m)</span>
+                    <span class="chart-delta">10.3× realtime</span>
+                  </div>
+                  <div class="chart-bars">
+                    <div class="bar-line"><span class="bar-lbl">Total</span><div class="bar-track"><div class="bar-fill fill-accent" style="--w: 100%"></div></div><span class="bar-num is-accent">46.43s</span></div>
+                  </div>
+                </div>
               </div>
             </div>
 
-            <div class="bench-item">
-              <div class="bench-header">
-                <span>720p + 480p + 360p Downscale Trio (<code>legacy-medium-v1</code>)</span>
-                <span class="bench-gain">1.78× faster (parallel)</span>
-              </div>
-              <div class="bar-group">
-                <div class="bar-row"><span class="bar-label">Serial</span><div class="bar-track"><div class="bar-fill bar-old" style="--w: 100%"></div></div><span class="bar-val">13.29s</span></div>
-                <div class="bar-row"><span class="bar-label">CodeIT</span><div class="bar-track"><div class="bar-fill bar-new" style="--w: 56.4%"></div></div><span class="bar-val">7.49s</span></div>
-              </div>
-            </div>
-
-            <div class="bench-item">
-              <div class="bench-header">
-                <span>Combined 1080p Burn-In + 720p Derive Total</span>
-                <span class="bench-gain">2.44× faster</span>
-              </div>
-              <div class="bar-group">
-                <div class="bar-row"><span class="bar-label">Before</span><div class="bar-track"><div class="bar-fill bar-old" style="--w: 100%"></div></div><span class="bar-val">41.49s</span></div>
-                <div class="bar-row"><span class="bar-label">CodeIT</span><div class="bar-track"><div class="bar-fill bar-new" style="--w: 40.9%"></div></div><span class="bar-val">16.97s</span></div>
+            <div class="bench-panel" id="bench-scaling" role="tabpanel">
+              <div class="chart-list">
+                <div class="chart-row">
+                  <div class="chart-head">
+                    <span>32-minute episode (57,600 frames · padded logo + 8× 60 fps .mov crawlers)</span>
+                    <span class="chart-delta">0 NVENC retries</span>
+                  </div>
+                  <div class="chart-bars">
+                    <div class="bar-line"><span class="bar-lbl">2 workers</span><div class="bar-track"><div class="bar-fill fill-base" style="--w: 100%"></div></div><span class="bar-num">92.50s</span></div>
+                    <div class="bar-line"><span class="bar-lbl">4 workers</span><div class="bar-track"><div class="bar-fill fill-accent" style="--w: 89.8%"></div></div><span class="bar-num is-accent">83.02s</span></div>
+                    <div class="bar-line"><span class="bar-lbl">6 workers</span><div class="bar-track"><div class="bar-fill fill-base" style="--w: 90.0%"></div></div><span class="bar-num">83.29s</span></div>
+                    <div class="bar-line"><span class="bar-lbl">8 workers</span><div class="bar-track"><div class="bar-fill fill-base" style="--w: 91.1%"></div></div><span class="bar-num">84.25s</span></div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
-        </div>
 
-        <div class="bench-panel" id="bench-daily" role="tabpanel">
-          <div class="daily-grid">
-            <div class="daily-stat">
-              <span class="daily-label">1080p Burn-In (ASS Logo + Real .mov Crawlers)</span>
-              <strong class="daily-val">20.17s</strong>
-              <span class="daily-sub">713.9 eff FPS · 23.8× realtime (3 of 5 chunks bypassed compositor)</span>
-            </div>
-            <div class="daily-stat">
-              <span class="daily-label">720p + 480p + 360p Parallel Downscales</span>
-              <strong class="daily-val">26.26s</strong>
-              <span class="daily-sub">All 3 resolutions encoded &amp; verified concurrently in <code>legacy-medium-v1</code></span>
-            </div>
-            <div class="daily-stat highlight">
-              <span class="daily-label">All 4 Resolutions Combined (8-Min Episode)</span>
-              <strong class="daily-val">46.43s</strong>
-              <span class="daily-sub">10.3× realtime for all 4 outputs (~4m 15s projected for a 45-min episode)</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="bench-panel" id="bench-scaling" role="tabpanel">
-          <div class="bench-rows">
-            <div class="bench-item">
-              <div class="bench-header">
-                <span>32-Minute Episode (57,600 frames · Padded Logo + 8× 60 fps <code>.mov</code> Crawlers)</span>
-                <span class="bench-gain">0 NVENC retries across 2–8 workers</span>
+          <aside class="bench-aside" aria-label="Headline throughput summary">
+            <div class="aside-title">Key figures</div>
+            <dl class="stat-rows">
+              <div>
+                <dt>1080p ASS burn-in</dt>
+                <dd><strong class="accent-num">23.8×</strong><span>713.9 eff FPS</span></dd>
               </div>
-              <div class="bar-group">
-                <div class="bar-row"><span class="bar-label">2 workers</span><div class="bar-track"><div class="bar-fill bar-old" style="--w: 100%"></div></div><span class="bar-val">92.50s (20.8×)</span></div>
-                <div class="bar-row"><span class="bar-label">4 workers ★</span><div class="bar-track"><div class="bar-fill bar-new" style="--w: 89.8%"></div></div><span class="bar-val">83.02s (23.1×)</span></div>
-                <div class="bar-row"><span class="bar-label">6 workers</span><div class="bar-track"><div class="bar-fill bar-mid" style="--w: 90.0%"></div></div><span class="bar-val">83.29s (23.1×)</span></div>
-                <div class="bar-row"><span class="bar-label">8 workers</span><div class="bar-track"><div class="bar-fill bar-mid" style="--w: 91.1%"></div></div><span class="bar-val">84.25s (22.8×)</span></div>
+              <div>
+                <dt>All 4 resolutions</dt>
+                <dd><strong>10.3×</strong><span>46.43s for 8-min ep</span></dd>
               </div>
-            </div>
-          </div>
+              <div>
+                <dt>32-min full episode</dt>
+                <dd><strong>23.1×</strong><span>83.02s at 4 workers</span></dd>
+              </div>
+              <div>
+                <dt>Installed cold start</dt>
+                <dd><strong>1.6s</strong><span>No temp extraction</span></dd>
+              </div>
+            </dl>
+          </aside>
         </div>
       </div>
     </section>
 
-    <section id="download" class="section section-alt">
+    <!-- Download & Specifications -->
+    <section id="download" class="section section-raised">
       <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Standalone Releases</span>
-          <h2>Choose Your Edition</h2>
-          <p>Both builds include FFmpeg, FFprobe, and HandBrakeCLI internally — no external dependencies to install.</p>
+        <div class="section-header">
+          <div>
+            <h2>Download CodeIT</h2>
+            <p>Both builds bundle FFmpeg 8.0.1, FFprobe, and HandBrakeCLI internally. No external tools or runtime folders required.</p>
+          </div>
+          <span class="section-tc">04 · <span data-version-text>v1.0.0</span> · Windows x64</span>
         </div>
 
-        <div class="download-grid">
-          <article class="dl-card featured">
-            <div class="dl-tag">Recommended for Daily Use</div>
-            <h3>CodeIT Windows Installer</h3>
-            <p class="dl-file"><code>CodeIT-Setup.exe</code> · <strong>173.5 MB</strong></p>
+        <div class="dl-grid">
+          <article class="dl-card">
+            <div class="dl-head">
+              <div>
+                <h3>Windows installer</h3>
+                <p class="dl-sub"><code>CodeIT-Setup.exe</code> · 173.5 MB</p>
+              </div>
+              <span class="dl-note">Recommended</span>
+            </div>
             <ul class="dl-list">
-              <li>Instant ~1.6s launch (no temp unpacking delay)</li>
-              <li>Clean install folder (<code>CodeIT.exe</code> + hidden <code>runtime</code>)</li>
+              <li>Instant 1.6s launch with no temporary unpacking delay</li>
+              <li>Clean install folder with hidden internal runtime</li>
               <li>Persistent cross-restart AAC audio cache</li>
-              <li>Start Menu, Desktop shortcut &amp; Windows uninstaller</li>
+              <li>Start Menu, Desktop shortcut, and standard uninstaller</li>
             </ul>
             <a href="https://github.com/PHK00/CodeIT/releases/latest/download/CodeIT-Setup.exe" class="btn btn-primary btn-block" data-download-setup>
               Download CodeIT-Setup.exe
             </a>
-            <div class="checksum-box">
-              <span class="checksum-label">SHA-256</span>
-              <code class="checksum-val" id="sha-setup">9BC8CD44D986DB1789E9F3988B557533D48F56A4949F238EFB49C016DDE18038</code>
+            <div class="hash-row">
+              <span class="hash-lbl">SHA-256</span>
+              <code class="hash-val" id="sha-setup">9BC8CD44D986DB1789E9F3988B557533D48F56A4949F238EFB49C016DDE18038</code>
               <button class="copy-btn" data-copy="sha-setup" type="button">Copy</button>
             </div>
           </article>
 
           <article class="dl-card">
-            <div class="dl-tag neutral">Zero Installation</div>
-            <h3>CodeIT Portable</h3>
-            <p class="dl-file"><code>CodeIT-Portable.exe</code> · <strong>245.4 MB</strong></p>
+            <div class="dl-head">
+              <div>
+                <h3>Portable single-file</h3>
+                <p class="dl-sub"><code>CodeIT-Portable.exe</code> · 245.4 MB</p>
+              </div>
+              <span class="dl-note">No install</span>
+            </div>
             <ul class="dl-list">
-              <li>Single self-contained executable — drop anywhere &amp; run</li>
+              <li>Single self-contained executable — drop anywhere and run</li>
               <li>No installer, registry entries, or admin rights needed</li>
-              <li>Great for USB drives or quick multi-PC transfers</li>
-              <li>Shares settings &amp; caches in <code>%LOCALAPPDATA%\CodeIT</code></li>
+              <li>Built for USB transfers and multi-PC studio workflows</li>
+              <li>Shares settings and caches in <code>%LOCALAPPDATA%\CodeIT</code></li>
             </ul>
             <a href="https://github.com/PHK00/CodeIT/releases/latest/download/CodeIT-Portable.exe" class="btn btn-secondary btn-block" data-download-portable>
               Download CodeIT-Portable.exe
             </a>
-            <div class="checksum-box">
-              <span class="checksum-label">SHA-256</span>
-              <code class="checksum-val" id="sha-portable">F8CEF3C2F04ECE7BC310E24D18838D04274F3FE6ABD34A99D03247F62DEE9A51</code>
+            <div class="hash-row">
+              <span class="hash-lbl">SHA-256</span>
+              <code class="hash-val" id="sha-portable">F8CEF3C2F04ECE7BC310E24D18838D04274F3FE6ABD34A99D03247F62DEE9A51</code>
               <button class="copy-btn" data-copy="sha-portable" type="button">Copy</button>
             </div>
           </article>
         </div>
-      </div>
-    </section>
 
-    <section id="requirements" class="section">
-      <div class="container">
-        <div class="specs-grid">
-          <div class="spec-card">
-            <h3>System Requirements</h3>
-            <dl class="spec-list">
-              <div><dt>OS</dt><dd>Windows 10 / Windows 11 (64-bit)</dd></div>
-              <div><dt>GPU</dt><dd>NVIDIA GeForce / RTX GPU with NVENC &amp; NVDEC (1–8 workers)</dd></div>
-              <div><dt>Included Tools</dt><dd>FFmpeg 8.0.1, FFprobe, HandBrakeCLI (NVENC 13.1)</dd></div>
-              <div><dt>Data Folder</dt><dd><code>%LOCALAPPDATA%\CodeIT</code> (override via <code>--home</code>)</dd></div>
+        <div class="specs-row">
+          <div class="spec-block">
+            <h3>System requirements</h3>
+            <dl class="kv-list">
+              <div><dt>OS</dt><dd>Windows 10 or Windows 11 (64-bit)</dd></div>
+              <div><dt>GPU</dt><dd>NVIDIA GeForce or RTX with NVENC and NVDEC (1 to 8 workers)</dd></div>
+              <div><dt>Bundled tools</dt><dd>FFmpeg 8.0.1, FFprobe, HandBrakeCLI (NVENC 13.1)</dd></div>
+              <div><dt>Data folder</dt><dd><code>%LOCALAPPDATA%\CodeIT</code> (override via <code>--home</code>)</dd></div>
             </dl>
           </div>
-          <div class="spec-card">
-            <h3>Quick CLI Flags</h3>
-            <pre class="code-block"><code># Launch with default AppData profile
+          <div class="spec-block">
+            <h3>Command-line flags</h3>
+            <pre class="cli-block"><code># Launch with default AppData profile
 CodeIT.exe
 
-# Use a custom workspace / preset directory
+# Use an isolated studio profile folder
 CodeIT.exe --home "D:\StudioProfiles\ChannelA"
 
 # Open directly to the Prepared cache library
@@ -367,8 +501,9 @@ CodeIT.exe --page prepared</code></pre>
   <footer class="footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <img src="assets/icon.png" alt="CodeIT" width="26" height="26" />
-        <span><strong>CodeIT</strong> · GPU Video Workspace</span>
+        <img src="assets/icon.png" alt="CodeIT" width="20" height="20" />
+        <span>CodeIT</span>
+        <span class="mono-dim">Windows GPU video workspace</span>
       </div>
       <div class="footer-links">
         <a href="https://github.com/PHK00/CodeIT" data-github-repo target="_blank" rel="noopener">Repository</a>
