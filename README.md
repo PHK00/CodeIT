@@ -5,7 +5,7 @@
 <h1 align="center">CodeIT</h1>
 
 <p align="center">
-  <strong>GPU-Accelerated Windows Video Encoding &amp; Burmese Subtitle Burn-In at 23× Realtime</strong>
+  <strong>GPU-Accelerated Windows Video Encoding &amp; Multilingual Subtitle Burn-In at 23× Realtime</strong>
 </p>
 
 <p align="center">
@@ -26,7 +26,7 @@
 
 - **Self-Contained Windows App** — Bundles `FFmpeg 8.0.1`, `FFprobe`, and `HandBrakeCLI` internally. Available as an instant-launch **Windows Installer (`CodeIT-Setup.exe`, 173.5 MB)** or a single-file **Portable EXE (`CodeIT-Portable.exe`, 245.4 MB)** with zero exposed runtime clutter.
 - **Parallel Multi-Resolution Exports** — Automatically fans out `720p`, `480p`, and `360p` derived downscales concurrently from verified `1080p` parents in `legacy-medium-v1` quality.
-- **Burmese-Safe Subtitle Burn-In** — Uses `HandBrakeCLI` for accurate Myanmar3 / Pyidaungsu shaping, with live CPU-only ASS/SSA logo previews that stay responsive even while encoding.
+- **Multilingual Subtitle Burn-In** — Uses `HandBrakeCLI` for accurate Unicode &amp; complex-script shaping across all languages (Latin, CJK, Arabic, Southeast Asian, Indic, and more), with live CPU-only ASS/SSA logo previews that stay responsive even while encoding.
 - **Overlay-Free Direct-to-HandBrake Bypass** — On ASS-logo episodes, chunks without banners/crawlers bypass compositing completely for 1-pass speed and zero extra generation loss.
 - **Even-Aligned `yuv420p` Compositing & `.mov` Fast-Path** — 1-pixel exact alpha-canvas logo placement without full-frame RGB24 roundtrips, Pillow overlay caching, and early frame dropping on 60 fps alpha `.mov` crawlers.
 - **Prepared Cache Library & Live Queueing** — Pre-encode reusable lossless chunks and queue final burn-ins at any time without pausing active jobs, backed by an atomic recovery journal.
