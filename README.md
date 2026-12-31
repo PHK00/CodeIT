@@ -24,7 +24,8 @@
 
 ## Highlights
 
-- **Self-Contained Windows App** — Bundles `FFmpeg 8.0.1`, `FFprobe`, and `HandBrakeCLI` internally. Available as an instant-launch **Windows Installer (`CodeIT-Setup.exe`, 173.5 MB)** or a single-file **Portable EXE (`CodeIT-Portable.exe`, 245.4 MB)** with zero exposed runtime clutter.
+- **Self-Contained Windows App** — Bundles `FFmpeg 8.0.1`, `FFprobe`, and `HandBrakeCLI` internally. Available as an instant-launch **Windows Installer (`CodeIT-Setup.exe`, 173.6 MB)** or a single-file **Portable EXE (`CodeIT-Portable.exe`, 245.4 MB)** with zero exposed runtime clutter.
+- **Broadcast-Suite Desktop UI &amp; Accurate Live Telemetry** — Matte graphite PySide6 workspace with linked video/subtitle trees in both the Source Deck and Queue, accurate active-frame ETA tracking, recorded job durations in `Completed`, and a clean `Completed (0)` slate on reopen.
 - **Parallel Multi-Resolution Exports** — Automatically fans out `720p`, `480p`, and `360p` derived downscales concurrently from verified `1080p` parents in `legacy-medium-v1` quality.
 - **Multilingual Subtitle Burn-In** — Uses `HandBrakeCLI` for accurate Unicode &amp; complex-script shaping across all languages (Latin, CJK, Arabic, Southeast Asian, Indic, and more), with live CPU-only ASS/SSA logo previews that stay responsive even while encoding.
 - **Overlay-Free Direct-to-HandBrake Bypass** — On ASS-logo episodes, chunks without banners/crawlers bypass compositing completely for 1-pass speed and zero extra generation loss.
@@ -63,8 +64,8 @@ Visit the **[CodeIT Landing Page](https://phk00.github.io/CodeIT/)** or download
 
 | Edition | File | Size | SHA-256 |
 |---|---|---:|---|
-| **Windows Installer (Recommended)** | [`CodeIT-Setup.exe`](https://github.com/PHK00/CodeIT/releases/download/v1.0.0/CodeIT-Setup.exe) | 173.5 MB | `9BC8CD44D986DB1789E9F3988B557533D48F56A4949F238EFB49C016DDE18038` |
-| **Portable Single-File** | [`CodeIT-Portable.exe`](https://github.com/PHK00/CodeIT/releases/download/v1.0.0/CodeIT-Portable.exe) | 245.4 MB | `F8CEF3C2F04ECE7BC310E24D18838D04274F3FE6ABD34A99D03247F62DEE9A51` |
+| **Windows Installer (Recommended)** | [`CodeIT-Setup.exe`](https://github.com/PHK00/CodeIT/releases/download/v1.0.0/CodeIT-Setup.exe) | 173.6 MB | `30FA8C4839058F8397BD70847B2196DBF21F28205B9EE4CFDF823CA37C6FF24D` |
+| **Portable Single-File** | [`CodeIT-Portable.exe`](https://github.com/PHK00/CodeIT/releases/download/v1.0.0/CodeIT-Portable.exe) | 245.4 MB | `3C4F2CA6D7FECAE1297C11105F438EC21E092EED1049E5E00CB593CB605E74C8` |
 
 ---
 
